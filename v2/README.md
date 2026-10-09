@@ -11,10 +11,10 @@
 ## 下载后使用
 
 1. 在 GitHub 选择 **Code → Download ZIP**，解压整个仓库；也可以 `git clone`。
-2. 在 **Codex** 中打开解压后的**仓库根目录**作为工作目录，开始**新聊天**。
+2. 若只使用这个 v2 目录，在 **Codex** 中打开解压后的 **`v2` 目录**作为工作目录，开始**新聊天**。若下载了完整仓库，也可以按[仓库根目录说明](../README.md)直接打开仓库根目录。
 3. 在支持自定义子代理的界面中选择 `luna_worker`，或输入：“请派 `luna_worker` 调查/完成以下边界清晰的子任务：……，主控验收后汇总。”
 
-仓库内的 [`.codex/agents/luna-worker.toml`](.codex/agents/luna-worker.toml) 是项目级 Agent 配置；Codex 在这个项目中读取它。下载 ZIP 后不需要为了**这个项目**再复制到个人目录。请保留 `.codex` 隐藏目录；只打开 README、GitHub 网页或其他项目，不会加载这个 Agent。若新聊天未出现，检查打开的是仓库根目录和账号是否支持指定模型，再重启 Codex。
+这个 v2 目录内的 [`.codex/agents/luna-worker.toml`](.codex/agents/luna-worker.toml) 是项目级 Agent 配置。只打开 v2 目录时，Codex 才会从此处读取它；打开完整仓库根目录时则读取根目录的同名配置。下载 ZIP 后不需要为了**当前项目**再复制到个人目录。请保留 `.codex` 隐藏目录；只打开 README、GitHub 网页或其他项目，不会加载这个 Agent。若新聊天未出现，检查打开的目录和账号是否支持指定模型，再重启 Codex。
 
 这不是一个可从插件目录安装的插件。GitHub 上传、GitHub Pages 部署或仅下载文件也不会把 Agent 加进你的**所有** Codex 项目；它只在打开本仓库时是项目级配置。要在任何项目都能调用，请使用下文的全局安装方式。[官方自定义 Agent 文档](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
@@ -24,7 +24,7 @@
 
 ## Sol 主控验收 Skill（可选）
 
-[`skills/luna-sol-quality-gate/SKILL.md`](skills/luna-sol-quality-gate/SKILL.md) 是独立的 Skill，**不会因为 Agent 可选就自动安装**。要使用完整委派与验收流程，把整个 `skills/luna-sol-quality-gate` 目录安装到当前 Codex 识别的用户 Skill 目录；按[官方 Skill 文档](https://learn.chatgpt.com/docs/build-skills)确认位置，然后在新聊天调用 `$luna-sol-quality-gate`。主控模型需由使用者自行选择和确认；Skill 不能切换模型，也不能代替实际测试和验收。
+[`skills/luna-sol-quality-gate/SKILL.md`](skills/luna-sol-quality-gate/SKILL.md) 是独立的 Skill。打开**完整仓库根目录**时，Codex 可从根目录的 `.agents/skills/` 发现它；若只复制 v2 目录单独使用，请把 `skills/luna-sol-quality-gate` 安装到当前 Codex 识别的用户 Skill 目录。按[官方 Skill 文档](https://learn.chatgpt.com/docs/build-skills)确认位置，然后在新聊天调用 `$luna-sol-quality-gate`。主控模型需由使用者自行选择和确认；Skill 不能切换模型，也不能代替实际测试和验收。
 
 ## 文件
 
